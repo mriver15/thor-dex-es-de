@@ -44,6 +44,12 @@ The theme has cards for all **195 systems** in ES-DE's Android system list, a fe
 
 ![A selection of Dex entry cards](screenshots/dex-cards.jpg)
 
+### Any landscape screen
+
+The theme has layouts for **16:9, 16:10, 3:2, 4:3, 5:3, 5:4, 8:7, 19.5:9, 20:9 and 21:9**. The device is scaled to fit and its shell fills the rest of the screen, so nothing stretches. The help bar, clock and status icons stay at the screen edges.
+
+![Thor-Dex at 4:3, 8:7 and 21:9](screenshots/aspect-ratios.jpg)
+
 ### Dual-screen mode on the AYN Thor
 
 On the Thor, [ES-DE Companion](https://github.com/RobZombie9043/es-de-companion) can fill the bottom screen with the same shell. It shows each game's video (or a screenshot) in the window and its description in the panel below, all kept above the Android navigation bar.
@@ -66,7 +72,7 @@ On the Thor, [ES-DE Companion](https://github.com/RobZombie9043/es-de-companion)
 2. Rename the folder to `thor-dex-es-de` if needed, and move it into `ES-DE/themes/`.
 3. Restart ES-DE and choose **UI Settings → Theme → Thor-Dex**. Pick a look under **UI Settings → Color scheme**.
 
-> The theme currently targets **16:9 screens** (1920×1080 on the Thor's top display). Support for other aspect ratios is planned.
+ES-DE picks the right layout for your screen automatically. To override it, use **UI Settings → Theme aspect ratio**.
 
 ## Cards for your own collections
 
@@ -101,14 +107,17 @@ The layout uses the **System** canvas for the Dex card. The **Playing** canvas s
 
 ```sh
 pip install pillow
-python tools/build_assets.py .     # shells, scanlines and every Dex card
+cd tools
+python build_assets.py ..     # shells for every color scheme and aspect ratio, scanlines, every Dex card
+python build_layout.py ..     # per-aspect-ratio layouts, generated from the 16:9 layout in theme.xml
 ```
 
 | File | What it holds |
 |---|---|
 | `tools/systems_data.py` | One line per system: name, type, year, maker and which drawing to use |
 | `tools/device_art.py` | The device drawings |
-| `tools/build_assets.py` | Color schemes, shells and card layout |
+| `tools/build_assets.py` | Color schemes, supported aspect ratios, shells and card layout |
+| `tools/build_layout.py` | Writes the `<aspectRatio>` blocks at the end of `theme.xml`. Edit the 16:9 layout above them, then rerun it. |
 
 To add a system, add a line to `systems_data.py` and rebuild.
 

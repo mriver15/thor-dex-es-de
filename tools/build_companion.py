@@ -62,10 +62,10 @@ def gameview_background(c, lcd_rgb):
 
 
 def logo(core, title):
-    f = ImageFont.truetype(str(core / "fonts" / "PressStart2P-Regular.ttf"), 64)
+    f = ImageFont.truetype(str(core / "fonts" / "pressstart2p-regular.ttf"), 64)
     probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
     while probe.textlength(title, font=f) > 1100 and f.size > 24:
-        f = ImageFont.truetype(str(core / "fonts" / "PressStart2P-Regular.ttf"), f.size - 4)
+        f = ImageFont.truetype(str(core / "fonts" / "pressstart2p-regular.ttf"), f.size - 4)
     w = int(probe.textlength(title, font=f)) + 40
     im = Image.new("RGBA", (w, f.size + 40), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)

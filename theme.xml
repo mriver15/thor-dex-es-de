@@ -5,6 +5,7 @@
 <theme>
     <colorScheme name="rainbow">
         <variables>
+            <scheme>rainbow</scheme>
             <systemBackground>./core/images/system-rainbow.jpg</systemBackground>
             <gamelistBackground>./core/images/gamelist-rainbow.jpg</gamelistBackground>
             <lcdColor>23262E</lcdColor>
@@ -17,6 +18,7 @@
     </colorScheme>
     <colorScheme name="classic">
         <variables>
+            <scheme>classic</scheme>
             <systemBackground>./core/images/system-classic.jpg</systemBackground>
             <gamelistBackground>./core/images/gamelist-classic.jpg</gamelistBackground>
             <lcdColor>A9C46C</lcdColor>
@@ -29,6 +31,7 @@
     </colorScheme>
     <colorScheme name="midnight">
         <variables>
+            <scheme>midnight</scheme>
             <systemBackground>./core/images/system-midnight.jpg</systemBackground>
             <gamelistBackground>./core/images/gamelist-midnight.jpg</gamelistBackground>
             <lcdColor>0F1E2C</lcdColor>
@@ -41,10 +44,10 @@
     </colorScheme>
 
     <variables>
-        <fontHeader>./core/fonts/PressStart2P-Regular.ttf</fontHeader>
-        <fontLcd>./core/fonts/VT323-Regular.ttf</fontLcd>
-        <fontBody>./core/fonts/AtkinsonHyperlegible-Regular.ttf</fontBody>
-        <fontBodyBold>./core/fonts/AtkinsonHyperlegible-Bold.ttf</fontBodyBold>
+        <fontHeader>./core/fonts/pressstart2p-regular.ttf</fontHeader>
+        <fontLcd>./core/fonts/vt323-regular.ttf</fontLcd>
+        <fontBody>./core/fonts/atkinsonhyperlegible-regular.ttf</fontBody>
+        <fontBodyBold>./core/fonts/atkinsonhyperlegible-bold.ttf</fontBodyBold>
     </variables>
 
     <!-- ===================================================== shared chrome -->
@@ -333,4 +336,384 @@
             <zIndex>50</zIndex>
         </text>
     </view>
+    <!-- GENERATED aspect ratios: edit the 16:9 layout above, then run tools/build_layout.py -->
+    <aspectRatio name="16:10">
+        <view name="system">
+            <image name="background"><path>./core/images/16x10/system-${scheme}.jpg</path></image>
+            <text name="brand"><pos>0.25 0.1058</pos><size>0.4 0.054</size><fontSize>0.036</fontSize></text>
+            <text name="brandSub"><pos>0.25 0.1562</pos><size>0.4 0.036</size><fontSize>0.0342</fontSize></text>
+            <carousel name="systemcarousel"><pos>0.5 0.5468</pos><size>0.84 0.504</size><itemSize>0.3 0.369</itemSize></carousel>
+            <text name="gameCount"><pos>0.5 0.8222</pos><size>0.7 0.045</size><fontSize>0.045</fontSize></text>
+            <image name="screenScanlines"><pos>0.0667 0.2542</pos><size>0.8667 0.5975</size><tileSize>0.0021 0.0033</tileSize></image>
+        </view>
+        <view name="gamelist">
+            <image name="background"><path>./core/images/16x10/gamelist-${scheme}.jpg</path></image>
+            <text name="systemTitle"><pos>0.168 0.1004</pos><size>0.5 0.054</size><fontSize>0.027</fontSize></text>
+            <gamelistinfo name="gamelistInfo"><pos>0.598 0.1868</pos><size>0.3 0.036</size><fontSize>0.036</fontSize></gamelistinfo>
+            <grid name="gamelistgrid"><pos>0.05 0.2498</pos><size>0.545 0.567</size><itemSize>0.112 0.2448</itemSize><itemSpacing>0.014 0.027</itemSpacing><imageCornerRadius>0.006</imageCornerRadius><selectorCornerRadius>0.01</selectorCornerRadius><fontSize>0.027</fontSize></grid>
+            <image name="screenScanlines"><pos>0.0427 0.2384</pos><size>0.5552 0.5817</size><tileSize>0.0021 0.0033</tileSize></image>
+            <image name="lcd"><pos>0.6646 0.2216</pos><size>0.3042 0.615</size><cornerRadius>0.008</cornerRadius></image>
+            <image name="lcdScanlines"><pos>0.6646 0.2216</pos><size>0.3042 0.615</size><tileSize>0.0021 0.0033</tileSize></image>
+            <text name="gameName"><pos>0.677 0.2345</pos><size>0.28 0.081</size><fontSize>0.0198</fontSize></text>
+            <image name="lcdDivider"><pos>0.677 0.3218</pos><size>0.28 0.0027</size></image>
+            <badges name="badges"><pos>0.957 0.329</pos><size>0.08 0.0288</size></badges>
+            <text name="labelSystem, labelRelease, labelDev, labelGenre, labelPlayers, labelPlays, labelTime, labelLast"><size>0.085 0.036</size><fontSize>0.0324</fontSize></text>
+            <text name="labelSystem"><pos>0.677 0.3362</pos></text>
+            <text name="labelRelease"><pos>0.677 0.3722</pos></text>
+            <text name="labelDev"><pos>0.677 0.4082</pos></text>
+            <text name="labelGenre"><pos>0.677 0.4442</pos></text>
+            <text name="labelPlayers"><pos>0.677 0.4802</pos></text>
+            <text name="labelPlays"><pos>0.677 0.5162</pos></text>
+            <text name="labelTime"><pos>0.677 0.5522</pos></text>
+            <text name="labelLast"><pos>0.677 0.5882</pos></text>
+            <text name="valSystem, valDev, valGenre, valPlayers, valPlays, valTime"><size>0.195 0.036</size><fontSize>0.0324</fontSize></text>
+            <text name="valSystem"><pos>0.762 0.3362</pos></text>
+            <text name="valDev"><pos>0.762 0.4082</pos></text>
+            <text name="valGenre"><pos>0.762 0.4442</pos></text>
+            <text name="valPlayers"><pos>0.762 0.4802</pos></text>
+            <text name="valPlays"><pos>0.762 0.5162</pos></text>
+            <text name="valTime"><pos>0.762 0.5522</pos></text>
+            <datetime name="valRelease, valLast"><size>0.195 0.036</size><fontSize>0.0324</fontSize></datetime>
+            <datetime name="valRelease"><pos>0.762 0.3722</pos></datetime>
+            <datetime name="valLast"><pos>0.762 0.5882</pos></datetime>
+            <text name="description"><pos>0.677 0.6332</pos><size>0.28 0.1935</size><fontSize>0.0207</fontSize></text>
+        </view>
+    </aspectRatio>
+    <aspectRatio name="3:2">
+        <view name="system">
+            <image name="background"><path>./core/images/3x2/system-${scheme}.jpg</path></image>
+            <text name="brand"><pos>0.25 0.1304</pos><size>0.4 0.0506</size><fontSize>0.0338</fontSize></text>
+            <text name="brandSub"><pos>0.25 0.1777</pos><size>0.4 0.0338</size><fontSize>0.0321</fontSize></text>
+            <carousel name="systemcarousel"><pos>0.5 0.5439</pos><size>0.84 0.4725</size><itemSize>0.3 0.3459</itemSize></carousel>
+            <text name="gameCount"><pos>0.5 0.8021</pos><size>0.7 0.0422</size><fontSize>0.0422</fontSize></text>
+            <image name="screenScanlines"><pos>0.0667 0.2696</pos><size>0.8667 0.5602</size><tileSize>0.0021 0.0031</tileSize></image>
+        </view>
+        <view name="gamelist">
+            <image name="background"><path>./core/images/3x2/gamelist-${scheme}.jpg</path></image>
+            <text name="systemTitle"><pos>0.168 0.1254</pos><size>0.5 0.0506</size><fontSize>0.0253</fontSize></text>
+            <gamelistinfo name="gamelistInfo"><pos>0.598 0.2064</pos><size>0.3 0.0338</size><fontSize>0.0338</fontSize></gamelistinfo>
+            <grid name="gamelistgrid"><pos>0.05 0.2654</pos><size>0.545 0.5316</size><itemSize>0.112 0.2295</itemSize><itemSpacing>0.014 0.0253</itemSpacing><imageCornerRadius>0.006</imageCornerRadius><selectorCornerRadius>0.01</selectorCornerRadius><fontSize>0.0253</fontSize></grid>
+            <image name="screenScanlines"><pos>0.0427 0.2547</pos><size>0.5552 0.5453</size><tileSize>0.0021 0.0031</tileSize></image>
+            <image name="lcd"><pos>0.6646 0.239</pos><size>0.3042 0.5765</size><cornerRadius>0.008</cornerRadius></image>
+            <image name="lcdScanlines"><pos>0.6646 0.239</pos><size>0.3042 0.5765</size><tileSize>0.0021 0.0031</tileSize></image>
+            <text name="gameName"><pos>0.677 0.2511</pos><size>0.28 0.0759</size><fontSize>0.0186</fontSize></text>
+            <image name="lcdDivider"><pos>0.677 0.3329</pos><size>0.28 0.0025</size></image>
+            <badges name="badges"><pos>0.957 0.3397</pos><size>0.08 0.027</size></badges>
+            <text name="labelSystem, labelRelease, labelDev, labelGenre, labelPlayers, labelPlays, labelTime, labelLast"><size>0.085 0.0338</size><fontSize>0.0304</fontSize></text>
+            <text name="labelSystem"><pos>0.677 0.3464</pos></text>
+            <text name="labelRelease"><pos>0.677 0.3802</pos></text>
+            <text name="labelDev"><pos>0.677 0.4139</pos></text>
+            <text name="labelGenre"><pos>0.677 0.4477</pos></text>
+            <text name="labelPlayers"><pos>0.677 0.4814</pos></text>
+            <text name="labelPlays"><pos>0.677 0.5152</pos></text>
+            <text name="labelTime"><pos>0.677 0.5489</pos></text>
+            <text name="labelLast"><pos>0.677 0.5827</pos></text>
+            <text name="valSystem, valDev, valGenre, valPlayers, valPlays, valTime"><size>0.195 0.0338</size><fontSize>0.0304</fontSize></text>
+            <text name="valSystem"><pos>0.762 0.3464</pos></text>
+            <text name="valDev"><pos>0.762 0.4139</pos></text>
+            <text name="valGenre"><pos>0.762 0.4477</pos></text>
+            <text name="valPlayers"><pos>0.762 0.4814</pos></text>
+            <text name="valPlays"><pos>0.762 0.5152</pos></text>
+            <text name="valTime"><pos>0.762 0.5489</pos></text>
+            <datetime name="valRelease, valLast"><size>0.195 0.0338</size><fontSize>0.0304</fontSize></datetime>
+            <datetime name="valRelease"><pos>0.762 0.3802</pos></datetime>
+            <datetime name="valLast"><pos>0.762 0.5827</pos></datetime>
+            <text name="description"><pos>0.677 0.6249</pos><size>0.28 0.1814</size><fontSize>0.0194</fontSize></text>
+        </view>
+    </aspectRatio>
+    <aspectRatio name="4:3">
+        <view name="system">
+            <image name="background"><path>./core/images/4x3/system-${scheme}.jpg</path></image>
+            <text name="brand"><pos>0.25 0.1715</pos><size>0.4 0.045</size><fontSize>0.03</fontSize></text>
+            <text name="brandSub"><pos>0.25 0.2135</pos><size>0.4 0.03</size><fontSize>0.0285</fontSize></text>
+            <carousel name="systemcarousel"><pos>0.5 0.539</pos><size>0.84 0.42</size><itemSize>0.3 0.3075</itemSize></carousel>
+            <text name="gameCount"><pos>0.5 0.7685</pos><size>0.7 0.0375</size><fontSize>0.0375</fontSize></text>
+            <image name="screenScanlines"><pos>0.0667 0.2952</pos><size>0.8667 0.4979</size><tileSize>0.0021 0.0028</tileSize></image>
+        </view>
+        <view name="gamelist">
+            <image name="background"><path>./core/images/4x3/gamelist-${scheme}.jpg</path></image>
+            <text name="systemTitle"><pos>0.168 0.167</pos><size>0.5 0.045</size><fontSize>0.0225</fontSize></text>
+            <gamelistinfo name="gamelistInfo"><pos>0.598 0.239</pos><size>0.3 0.03</size><fontSize>0.03</fontSize></gamelistinfo>
+            <grid name="gamelistgrid"><pos>0.05 0.2915</pos><size>0.545 0.4725</size><itemSize>0.112 0.204</itemSize><itemSpacing>0.014 0.0225</itemSpacing><imageCornerRadius>0.006</imageCornerRadius><selectorCornerRadius>0.01</selectorCornerRadius><fontSize>0.0225</fontSize></grid>
+            <image name="screenScanlines"><pos>0.0427 0.282</pos><size>0.5552 0.4847</size><tileSize>0.0021 0.0028</tileSize></image>
+            <image name="lcd"><pos>0.6646 0.268</pos><size>0.3042 0.5125</size><cornerRadius>0.008</cornerRadius></image>
+            <image name="lcdScanlines"><pos>0.6646 0.268</pos><size>0.3042 0.5125</size><tileSize>0.0021 0.0028</tileSize></image>
+            <text name="gameName"><pos>0.677 0.2787</pos><size>0.28 0.0675</size><fontSize>0.0165</fontSize></text>
+            <image name="lcdDivider"><pos>0.677 0.3515</pos><size>0.28 0.0023</size></image>
+            <badges name="badges"><pos>0.957 0.3575</pos><size>0.08 0.024</size></badges>
+            <text name="labelSystem, labelRelease, labelDev, labelGenre, labelPlayers, labelPlays, labelTime, labelLast"><size>0.085 0.03</size><fontSize>0.027</fontSize></text>
+            <text name="labelSystem"><pos>0.677 0.3635</pos></text>
+            <text name="labelRelease"><pos>0.677 0.3935</pos></text>
+            <text name="labelDev"><pos>0.677 0.4235</pos></text>
+            <text name="labelGenre"><pos>0.677 0.4535</pos></text>
+            <text name="labelPlayers"><pos>0.677 0.4835</pos></text>
+            <text name="labelPlays"><pos>0.677 0.5135</pos></text>
+            <text name="labelTime"><pos>0.677 0.5435</pos></text>
+            <text name="labelLast"><pos>0.677 0.5735</pos></text>
+            <text name="valSystem, valDev, valGenre, valPlayers, valPlays, valTime"><size>0.195 0.03</size><fontSize>0.027</fontSize></text>
+            <text name="valSystem"><pos>0.762 0.3635</pos></text>
+            <text name="valDev"><pos>0.762 0.4235</pos></text>
+            <text name="valGenre"><pos>0.762 0.4535</pos></text>
+            <text name="valPlayers"><pos>0.762 0.4835</pos></text>
+            <text name="valPlays"><pos>0.762 0.5135</pos></text>
+            <text name="valTime"><pos>0.762 0.5435</pos></text>
+            <datetime name="valRelease, valLast"><size>0.195 0.03</size><fontSize>0.027</fontSize></datetime>
+            <datetime name="valRelease"><pos>0.762 0.3935</pos></datetime>
+            <datetime name="valLast"><pos>0.762 0.5735</pos></datetime>
+            <text name="description"><pos>0.677 0.611</pos><size>0.28 0.1613</size><fontSize>0.0173</fontSize></text>
+        </view>
+    </aspectRatio>
+    <aspectRatio name="5:3">
+        <view name="system">
+            <image name="background"><path>./core/images/5x3/system-${scheme}.jpg</path></image>
+            <text name="brand"><pos>0.25 0.0894</pos><size>0.4 0.0562</size><fontSize>0.0375</fontSize></text>
+            <text name="brandSub"><pos>0.25 0.1419</pos><size>0.4 0.0375</size><fontSize>0.0356</fontSize></text>
+            <carousel name="systemcarousel"><pos>0.5 0.5488</pos><size>0.84 0.525</size><itemSize>0.3 0.3844</itemSize></carousel>
+            <text name="gameCount"><pos>0.5 0.8356</pos><size>0.7 0.0469</size><fontSize>0.0469</fontSize></text>
+            <image name="screenScanlines"><pos>0.0667 0.244</pos><size>0.8667 0.6224</size><tileSize>0.0021 0.0035</tileSize></image>
+        </view>
+        <view name="gamelist">
+            <image name="background"><path>./core/images/5x3/gamelist-${scheme}.jpg</path></image>
+            <text name="systemTitle"><pos>0.168 0.0837</pos><size>0.5 0.0562</size><fontSize>0.0281</fontSize></text>
+            <gamelistinfo name="gamelistInfo"><pos>0.598 0.1737</pos><size>0.3 0.0375</size><fontSize>0.0375</fontSize></gamelistinfo>
+            <grid name="gamelistgrid"><pos>0.05 0.2394</pos><size>0.545 0.5906</size><itemSize>0.112 0.255</itemSize><itemSpacing>0.014 0.0281</itemSpacing><imageCornerRadius>0.006</imageCornerRadius><selectorCornerRadius>0.01</selectorCornerRadius><fontSize>0.0281</fontSize></grid>
+            <image name="screenScanlines"><pos>0.0427 0.2275</pos><size>0.5552 0.6059</size><tileSize>0.0021 0.0035</tileSize></image>
+            <image name="lcd"><pos>0.6646 0.21</pos><size>0.3042 0.6406</size><cornerRadius>0.008</cornerRadius></image>
+            <image name="lcdScanlines"><pos>0.6646 0.21</pos><size>0.3042 0.6406</size><tileSize>0.0021 0.0035</tileSize></image>
+            <text name="gameName"><pos>0.677 0.2234</pos><size>0.28 0.0844</size><fontSize>0.0206</fontSize></text>
+            <image name="lcdDivider"><pos>0.677 0.3144</pos><size>0.28 0.0028</size></image>
+            <badges name="badges"><pos>0.957 0.3219</pos><size>0.08 0.03</size></badges>
+            <text name="labelSystem, labelRelease, labelDev, labelGenre, labelPlayers, labelPlays, labelTime, labelLast"><size>0.085 0.0375</size><fontSize>0.0337</fontSize></text>
+            <text name="labelSystem"><pos>0.677 0.3294</pos></text>
+            <text name="labelRelease"><pos>0.677 0.3669</pos></text>
+            <text name="labelDev"><pos>0.677 0.4044</pos></text>
+            <text name="labelGenre"><pos>0.677 0.4419</pos></text>
+            <text name="labelPlayers"><pos>0.677 0.4794</pos></text>
+            <text name="labelPlays"><pos>0.677 0.5169</pos></text>
+            <text name="labelTime"><pos>0.677 0.5544</pos></text>
+            <text name="labelLast"><pos>0.677 0.5919</pos></text>
+            <text name="valSystem, valDev, valGenre, valPlayers, valPlays, valTime"><size>0.195 0.0375</size><fontSize>0.0337</fontSize></text>
+            <text name="valSystem"><pos>0.762 0.3294</pos></text>
+            <text name="valDev"><pos>0.762 0.4044</pos></text>
+            <text name="valGenre"><pos>0.762 0.4419</pos></text>
+            <text name="valPlayers"><pos>0.762 0.4794</pos></text>
+            <text name="valPlays"><pos>0.762 0.5169</pos></text>
+            <text name="valTime"><pos>0.762 0.5544</pos></text>
+            <datetime name="valRelease, valLast"><size>0.195 0.0375</size><fontSize>0.0337</fontSize></datetime>
+            <datetime name="valRelease"><pos>0.762 0.3669</pos></datetime>
+            <datetime name="valLast"><pos>0.762 0.5919</pos></datetime>
+            <text name="description"><pos>0.677 0.6388</pos><size>0.28 0.2016</size><fontSize>0.0216</fontSize></text>
+        </view>
+    </aspectRatio>
+    <aspectRatio name="5:4">
+        <view name="system">
+            <image name="background"><path>./core/images/5x4/system-${scheme}.jpg</path></image>
+            <text name="brand"><pos>0.25 0.192</pos><size>0.4 0.0422</size><fontSize>0.0281</fontSize></text>
+            <text name="brandSub"><pos>0.25 0.2314</pos><size>0.4 0.0281</size><fontSize>0.0267</fontSize></text>
+            <carousel name="systemcarousel"><pos>0.5 0.5366</pos><size>0.84 0.3938</size><itemSize>0.3 0.2883</itemSize></carousel>
+            <text name="gameCount"><pos>0.5 0.7517</pos><size>0.7 0.0352</size><fontSize>0.0352</fontSize></text>
+            <image name="screenScanlines"><pos>0.0667 0.308</pos><size>0.8667 0.4668</size><tileSize>0.0021 0.0026</tileSize></image>
+        </view>
+        <view name="gamelist">
+            <image name="background"><path>./core/images/5x4/gamelist-${scheme}.jpg</path></image>
+            <text name="systemTitle"><pos>0.168 0.1878</pos><size>0.5 0.0422</size><fontSize>0.0211</fontSize></text>
+            <gamelistinfo name="gamelistInfo"><pos>0.598 0.2553</pos><size>0.3 0.0281</size><fontSize>0.0281</fontSize></gamelistinfo>
+            <grid name="gamelistgrid"><pos>0.05 0.3045</pos><size>0.545 0.443</size><itemSize>0.112 0.1913</itemSize><itemSpacing>0.014 0.0211</itemSpacing><imageCornerRadius>0.006</imageCornerRadius><selectorCornerRadius>0.01</selectorCornerRadius><fontSize>0.0211</fontSize></grid>
+            <image name="screenScanlines"><pos>0.0427 0.2956</pos><size>0.5552 0.4544</size><tileSize>0.0021 0.0026</tileSize></image>
+            <image name="lcd"><pos>0.6646 0.2825</pos><size>0.3042 0.4804</size><cornerRadius>0.008</cornerRadius></image>
+            <image name="lcdScanlines"><pos>0.6646 0.2825</pos><size>0.3042 0.4804</size><tileSize>0.0021 0.0026</tileSize></image>
+            <text name="gameName"><pos>0.677 0.2926</pos><size>0.28 0.0633</size><fontSize>0.0155</fontSize></text>
+            <image name="lcdDivider"><pos>0.677 0.3608</pos><size>0.28 0.0021</size></image>
+            <badges name="badges"><pos>0.957 0.3664</pos><size>0.08 0.0225</size></badges>
+            <text name="labelSystem, labelRelease, labelDev, labelGenre, labelPlayers, labelPlays, labelTime, labelLast"><size>0.085 0.0281</size><fontSize>0.0253</fontSize></text>
+            <text name="labelSystem"><pos>0.677 0.372</pos></text>
+            <text name="labelRelease"><pos>0.677 0.4002</pos></text>
+            <text name="labelDev"><pos>0.677 0.4283</pos></text>
+            <text name="labelGenre"><pos>0.677 0.4564</pos></text>
+            <text name="labelPlayers"><pos>0.677 0.4845</pos></text>
+            <text name="labelPlays"><pos>0.677 0.5127</pos></text>
+            <text name="labelTime"><pos>0.677 0.5408</pos></text>
+            <text name="labelLast"><pos>0.677 0.5689</pos></text>
+            <text name="valSystem, valDev, valGenre, valPlayers, valPlays, valTime"><size>0.195 0.0281</size><fontSize>0.0253</fontSize></text>
+            <text name="valSystem"><pos>0.762 0.372</pos></text>
+            <text name="valDev"><pos>0.762 0.4283</pos></text>
+            <text name="valGenre"><pos>0.762 0.4564</pos></text>
+            <text name="valPlayers"><pos>0.762 0.4845</pos></text>
+            <text name="valPlays"><pos>0.762 0.5127</pos></text>
+            <text name="valTime"><pos>0.762 0.5408</pos></text>
+            <datetime name="valRelease, valLast"><size>0.195 0.0281</size><fontSize>0.0253</fontSize></datetime>
+            <datetime name="valRelease"><pos>0.762 0.4002</pos></datetime>
+            <datetime name="valLast"><pos>0.762 0.5689</pos></datetime>
+            <text name="description"><pos>0.677 0.6041</pos><size>0.28 0.1512</size><fontSize>0.0162</fontSize></text>
+        </view>
+    </aspectRatio>
+    <aspectRatio name="8:7">
+        <view name="system">
+            <image name="background"><path>./core/images/8x7/system-${scheme}.jpg</path></image>
+            <text name="brand"><pos>0.25 0.2184</pos><size>0.4 0.0386</size><fontSize>0.0257</fontSize></text>
+            <text name="brandSub"><pos>0.25 0.2544</pos><size>0.4 0.0257</size><fontSize>0.0244</fontSize></text>
+            <carousel name="systemcarousel"><pos>0.5 0.5334</pos><size>0.84 0.36</size><itemSize>0.3 0.2636</itemSize></carousel>
+            <text name="gameCount"><pos>0.5 0.7301</pos><size>0.7 0.0321</size><fontSize>0.0321</fontSize></text>
+            <image name="screenScanlines"><pos>0.0667 0.3244</pos><size>0.8667 0.4268</size><tileSize>0.0021 0.0024</tileSize></image>
+        </view>
+        <view name="gamelist">
+            <image name="background"><path>./core/images/8x7/gamelist-${scheme}.jpg</path></image>
+            <text name="systemTitle"><pos>0.168 0.2146</pos><size>0.5 0.0386</size><fontSize>0.0193</fontSize></text>
+            <gamelistinfo name="gamelistInfo"><pos>0.598 0.2763</pos><size>0.3 0.0257</size><fontSize>0.0257</fontSize></gamelistinfo>
+            <grid name="gamelistgrid"><pos>0.05 0.3213</pos><size>0.545 0.405</size><itemSize>0.112 0.1749</itemSize><itemSpacing>0.014 0.0193</itemSpacing><imageCornerRadius>0.006</imageCornerRadius><selectorCornerRadius>0.01</selectorCornerRadius><fontSize>0.0193</fontSize></grid>
+            <image name="screenScanlines"><pos>0.0427 0.3131</pos><size>0.5552 0.4155</size><tileSize>0.0021 0.0024</tileSize></image>
+            <image name="lcd"><pos>0.6646 0.3012</pos><size>0.3042 0.4393</size><cornerRadius>0.008</cornerRadius></image>
+            <image name="lcdScanlines"><pos>0.6646 0.3012</pos><size>0.3042 0.4393</size><tileSize>0.0021 0.0024</tileSize></image>
+            <text name="gameName"><pos>0.677 0.3104</pos><size>0.28 0.0579</size><fontSize>0.0141</fontSize></text>
+            <image name="lcdDivider"><pos>0.677 0.3727</pos><size>0.28 0.0019</size></image>
+            <badges name="badges"><pos>0.957 0.3779</pos><size>0.08 0.0206</size></badges>
+            <text name="labelSystem, labelRelease, labelDev, labelGenre, labelPlayers, labelPlays, labelTime, labelLast"><size>0.085 0.0257</size><fontSize>0.0231</fontSize></text>
+            <text name="labelSystem"><pos>0.677 0.383</pos></text>
+            <text name="labelRelease"><pos>0.677 0.4087</pos></text>
+            <text name="labelDev"><pos>0.677 0.4344</pos></text>
+            <text name="labelGenre"><pos>0.677 0.4601</pos></text>
+            <text name="labelPlayers"><pos>0.677 0.4859</pos></text>
+            <text name="labelPlays"><pos>0.677 0.5116</pos></text>
+            <text name="labelTime"><pos>0.677 0.5373</pos></text>
+            <text name="labelLast"><pos>0.677 0.563</pos></text>
+            <text name="valSystem, valDev, valGenre, valPlayers, valPlays, valTime"><size>0.195 0.0257</size><fontSize>0.0231</fontSize></text>
+            <text name="valSystem"><pos>0.762 0.383</pos></text>
+            <text name="valDev"><pos>0.762 0.4344</pos></text>
+            <text name="valGenre"><pos>0.762 0.4601</pos></text>
+            <text name="valPlayers"><pos>0.762 0.4859</pos></text>
+            <text name="valPlays"><pos>0.762 0.5116</pos></text>
+            <text name="valTime"><pos>0.762 0.5373</pos></text>
+            <datetime name="valRelease, valLast"><size>0.195 0.0257</size><fontSize>0.0231</fontSize></datetime>
+            <datetime name="valRelease"><pos>0.762 0.4087</pos></datetime>
+            <datetime name="valLast"><pos>0.762 0.563</pos></datetime>
+            <text name="description"><pos>0.677 0.5951</pos><size>0.28 0.1382</size><fontSize>0.0148</fontSize></text>
+        </view>
+    </aspectRatio>
+    <aspectRatio name="19.5:9">
+        <view name="system">
+            <image name="background"><path>./core/images/19.5x9/system-${scheme}.jpg</path></image>
+            <text name="brand"><pos>0.2949 0.062</pos><size>0.3282 0.06</size><fontSize>0.04</fontSize></text>
+            <text name="brandSub"><pos>0.2949 0.118</pos><size>0.3282 0.04</size><fontSize>0.038</fontSize></text>
+            <carousel name="systemcarousel"><pos>0.5 0.552</pos><size>0.6892 0.56</size><itemSize>0.2462 0.41</itemSize></carousel>
+            <text name="gameCount"><pos>0.5 0.858</pos><size>0.5744 0.05</size><fontSize>0.05</fontSize></text>
+            <image name="screenScanlines"><pos>0.1445 0.2269</pos><size>0.7111 0.6639</size><tileSize>0.0017 0.0037</tileSize></image>
+        </view>
+        <view name="gamelist">
+            <image name="background"><path>./core/images/19.5x9/gamelist-${scheme}.jpg</path></image>
+            <text name="systemTitle"><pos>0.2276 0.056</pos><size>0.4103 0.06</size><fontSize>0.03</fontSize></text>
+            <gamelistinfo name="gamelistInfo"><pos>0.5804 0.152</pos><size>0.2462 0.04</size><fontSize>0.04</fontSize></gamelistinfo>
+            <grid name="gamelistgrid"><pos>0.1308 0.222</pos><size>0.4472 0.63</size><itemSize>0.0919 0.272</itemSize><itemSpacing>0.0115 0.03</itemSpacing><imageCornerRadius>0.0049</imageCornerRadius><selectorCornerRadius>0.0082</selectorCornerRadius><fontSize>0.03</fontSize></grid>
+            <image name="screenScanlines"><pos>0.1248 0.2093</pos><size>0.4555 0.6463</size><tileSize>0.0017 0.0037</tileSize></image>
+            <image name="lcd"><pos>0.6351 0.1907</pos><size>0.2496 0.6833</size><cornerRadius>0.0066</cornerRadius></image>
+            <image name="lcdScanlines"><pos>0.6351 0.1907</pos><size>0.2496 0.6833</size><tileSize>0.0017 0.0037</tileSize></image>
+            <text name="gameName"><pos>0.6452 0.205</pos><size>0.2297 0.09</size><fontSize>0.022</fontSize></text>
+            <image name="lcdDivider"><pos>0.6452 0.302</pos><size>0.2297 0.003</size></image>
+            <badges name="badges"><pos>0.875 0.31</pos><size>0.0656 0.032</size></badges>
+            <text name="labelSystem, labelRelease, labelDev, labelGenre, labelPlayers, labelPlays, labelTime, labelLast"><size>0.0697 0.04</size><fontSize>0.036</fontSize></text>
+            <text name="labelSystem"><pos>0.6452 0.318</pos></text>
+            <text name="labelRelease"><pos>0.6452 0.358</pos></text>
+            <text name="labelDev"><pos>0.6452 0.398</pos></text>
+            <text name="labelGenre"><pos>0.6452 0.438</pos></text>
+            <text name="labelPlayers"><pos>0.6452 0.478</pos></text>
+            <text name="labelPlays"><pos>0.6452 0.518</pos></text>
+            <text name="labelTime"><pos>0.6452 0.558</pos></text>
+            <text name="labelLast"><pos>0.6452 0.598</pos></text>
+            <text name="valSystem, valDev, valGenre, valPlayers, valPlays, valTime"><size>0.16 0.04</size><fontSize>0.036</fontSize></text>
+            <text name="valSystem"><pos>0.715 0.318</pos></text>
+            <text name="valDev"><pos>0.715 0.398</pos></text>
+            <text name="valGenre"><pos>0.715 0.438</pos></text>
+            <text name="valPlayers"><pos>0.715 0.478</pos></text>
+            <text name="valPlays"><pos>0.715 0.518</pos></text>
+            <text name="valTime"><pos>0.715 0.558</pos></text>
+            <datetime name="valRelease, valLast"><size>0.16 0.04</size><fontSize>0.036</fontSize></datetime>
+            <datetime name="valRelease"><pos>0.715 0.358</pos></datetime>
+            <datetime name="valLast"><pos>0.715 0.598</pos></datetime>
+            <text name="description"><pos>0.6452 0.648</pos><size>0.2297 0.215</size><fontSize>0.023</fontSize></text>
+        </view>
+    </aspectRatio>
+    <aspectRatio name="20:9">
+        <view name="system">
+            <image name="background"><path>./core/images/20x9/system-${scheme}.jpg</path></image>
+            <text name="brand"><pos>0.3 0.062</pos><size>0.32 0.06</size><fontSize>0.04</fontSize></text>
+            <text name="brandSub"><pos>0.3 0.118</pos><size>0.32 0.04</size><fontSize>0.038</fontSize></text>
+            <carousel name="systemcarousel"><pos>0.5 0.552</pos><size>0.672 0.56</size><itemSize>0.24 0.41</itemSize></carousel>
+            <text name="gameCount"><pos>0.5 0.858</pos><size>0.56 0.05</size><fontSize>0.05</fontSize></text>
+            <image name="screenScanlines"><pos>0.1534 0.2269</pos><size>0.6934 0.6639</size><tileSize>0.0017 0.0037</tileSize></image>
+        </view>
+        <view name="gamelist">
+            <image name="background"><path>./core/images/20x9/gamelist-${scheme}.jpg</path></image>
+            <text name="systemTitle"><pos>0.2344 0.056</pos><size>0.4 0.06</size><fontSize>0.03</fontSize></text>
+            <gamelistinfo name="gamelistInfo"><pos>0.5784 0.152</pos><size>0.24 0.04</size><fontSize>0.04</fontSize></gamelistinfo>
+            <grid name="gamelistgrid"><pos>0.14 0.222</pos><size>0.436 0.63</size><itemSize>0.0896 0.272</itemSize><itemSpacing>0.0112 0.03</itemSpacing><imageCornerRadius>0.0048</imageCornerRadius><selectorCornerRadius>0.008</selectorCornerRadius><fontSize>0.03</fontSize></grid>
+            <image name="screenScanlines"><pos>0.1342 0.2093</pos><size>0.4442 0.6463</size><tileSize>0.0017 0.0037</tileSize></image>
+            <image name="lcd"><pos>0.6317 0.1907</pos><size>0.2434 0.6833</size><cornerRadius>0.0064</cornerRadius></image>
+            <image name="lcdScanlines"><pos>0.6317 0.1907</pos><size>0.2434 0.6833</size><tileSize>0.0017 0.0037</tileSize></image>
+            <text name="gameName"><pos>0.6416 0.205</pos><size>0.224 0.09</size><fontSize>0.022</fontSize></text>
+            <image name="lcdDivider"><pos>0.6416 0.302</pos><size>0.224 0.003</size></image>
+            <badges name="badges"><pos>0.8656 0.31</pos><size>0.064 0.032</size></badges>
+            <text name="labelSystem, labelRelease, labelDev, labelGenre, labelPlayers, labelPlays, labelTime, labelLast"><size>0.068 0.04</size><fontSize>0.036</fontSize></text>
+            <text name="labelSystem"><pos>0.6416 0.318</pos></text>
+            <text name="labelRelease"><pos>0.6416 0.358</pos></text>
+            <text name="labelDev"><pos>0.6416 0.398</pos></text>
+            <text name="labelGenre"><pos>0.6416 0.438</pos></text>
+            <text name="labelPlayers"><pos>0.6416 0.478</pos></text>
+            <text name="labelPlays"><pos>0.6416 0.518</pos></text>
+            <text name="labelTime"><pos>0.6416 0.558</pos></text>
+            <text name="labelLast"><pos>0.6416 0.598</pos></text>
+            <text name="valSystem, valDev, valGenre, valPlayers, valPlays, valTime"><size>0.156 0.04</size><fontSize>0.036</fontSize></text>
+            <text name="valSystem"><pos>0.7096 0.318</pos></text>
+            <text name="valDev"><pos>0.7096 0.398</pos></text>
+            <text name="valGenre"><pos>0.7096 0.438</pos></text>
+            <text name="valPlayers"><pos>0.7096 0.478</pos></text>
+            <text name="valPlays"><pos>0.7096 0.518</pos></text>
+            <text name="valTime"><pos>0.7096 0.558</pos></text>
+            <datetime name="valRelease, valLast"><size>0.156 0.04</size><fontSize>0.036</fontSize></datetime>
+            <datetime name="valRelease"><pos>0.7096 0.358</pos></datetime>
+            <datetime name="valLast"><pos>0.7096 0.598</pos></datetime>
+            <text name="description"><pos>0.6416 0.648</pos><size>0.224 0.215</size><fontSize>0.023</fontSize></text>
+        </view>
+    </aspectRatio>
+    <aspectRatio name="21:9">
+        <view name="system">
+            <image name="background"><path>./core/images/21x9/system-${scheme}.jpg</path></image>
+            <text name="brand"><pos>0.3095 0.062</pos><size>0.3048 0.06</size><fontSize>0.04</fontSize></text>
+            <text name="brandSub"><pos>0.3095 0.118</pos><size>0.3048 0.04</size><fontSize>0.038</fontSize></text>
+            <carousel name="systemcarousel"><pos>0.5 0.552</pos><size>0.64 0.56</size><itemSize>0.2286 0.41</itemSize></carousel>
+            <text name="gameCount"><pos>0.5 0.858</pos><size>0.5333 0.05</size><fontSize>0.05</fontSize></text>
+            <image name="screenScanlines"><pos>0.1699 0.2269</pos><size>0.6603 0.6639</size><tileSize>0.0016 0.0037</tileSize></image>
+        </view>
+        <view name="gamelist">
+            <image name="background"><path>./core/images/21x9/gamelist-${scheme}.jpg</path></image>
+            <text name="systemTitle"><pos>0.247 0.056</pos><size>0.381 0.06</size><fontSize>0.03</fontSize></text>
+            <gamelistinfo name="gamelistInfo"><pos>0.5747 0.152</pos><size>0.2286 0.04</size><fontSize>0.04</fontSize></gamelistinfo>
+            <grid name="gamelistgrid"><pos>0.1571 0.222</pos><size>0.4152 0.63</size><itemSize>0.0853 0.272</itemSize><itemSpacing>0.0107 0.03</itemSpacing><imageCornerRadius>0.0046</imageCornerRadius><selectorCornerRadius>0.0076</selectorCornerRadius><fontSize>0.03</fontSize></grid>
+            <image name="screenScanlines"><pos>0.1516 0.2093</pos><size>0.423 0.6463</size><tileSize>0.0016 0.0037</tileSize></image>
+            <image name="lcd"><pos>0.6254 0.1907</pos><size>0.2318 0.6833</size><cornerRadius>0.0061</cornerRadius></image>
+            <image name="lcdScanlines"><pos>0.6254 0.1907</pos><size>0.2318 0.6833</size><tileSize>0.0016 0.0037</tileSize></image>
+            <text name="gameName"><pos>0.6349 0.205</pos><size>0.2133 0.09</size><fontSize>0.022</fontSize></text>
+            <image name="lcdDivider"><pos>0.6349 0.302</pos><size>0.2133 0.003</size></image>
+            <badges name="badges"><pos>0.8482 0.31</pos><size>0.061 0.032</size></badges>
+            <text name="labelSystem, labelRelease, labelDev, labelGenre, labelPlayers, labelPlays, labelTime, labelLast"><size>0.0648 0.04</size><fontSize>0.036</fontSize></text>
+            <text name="labelSystem"><pos>0.6349 0.318</pos></text>
+            <text name="labelRelease"><pos>0.6349 0.358</pos></text>
+            <text name="labelDev"><pos>0.6349 0.398</pos></text>
+            <text name="labelGenre"><pos>0.6349 0.438</pos></text>
+            <text name="labelPlayers"><pos>0.6349 0.478</pos></text>
+            <text name="labelPlays"><pos>0.6349 0.518</pos></text>
+            <text name="labelTime"><pos>0.6349 0.558</pos></text>
+            <text name="labelLast"><pos>0.6349 0.598</pos></text>
+            <text name="valSystem, valDev, valGenre, valPlayers, valPlays, valTime"><size>0.1486 0.04</size><fontSize>0.036</fontSize></text>
+            <text name="valSystem"><pos>0.6996 0.318</pos></text>
+            <text name="valDev"><pos>0.6996 0.398</pos></text>
+            <text name="valGenre"><pos>0.6996 0.438</pos></text>
+            <text name="valPlayers"><pos>0.6996 0.478</pos></text>
+            <text name="valPlays"><pos>0.6996 0.518</pos></text>
+            <text name="valTime"><pos>0.6996 0.558</pos></text>
+            <datetime name="valRelease, valLast"><size>0.1486 0.04</size><fontSize>0.036</fontSize></datetime>
+            <datetime name="valRelease"><pos>0.6996 0.358</pos></datetime>
+            <datetime name="valLast"><pos>0.6996 0.598</pos></datetime>
+            <text name="description"><pos>0.6349 0.648</pos><size>0.2133 0.215</size><fontSize>0.023</fontSize></text>
+        </view>
+    </aspectRatio>
+    <!-- END GENERATED aspect ratios -->
 </theme>

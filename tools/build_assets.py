@@ -17,6 +17,26 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 W, H = 1920, 1080
 SS = 2  # supersampling factor for smooth shapes
 
+# Screen shapes the theme supports, and the shell image size rendered for each. The 16:9 design is
+# scaled uniformly to fit and the shell body fills the rest (bands above/below or at the sides).
+RATIOS = {"16:9": (16, 9), "16:10": (16, 10), "3:2": (3, 2), "4:3": (4, 3), "5:3": (5, 3), "5:4": (5, 4),
+          "8:7": (8, 7), "19.5:9": (19.5, 9), "20:9": (20, 9), "21:9": (21, 9)}
+
+
+def ratio_dir(name):
+    return name.replace(":", "x")
+
+
+def ratio_size(name):
+    a, b = RATIOS[name]
+    return (W, round(W * b / a)) if a / b < W / H else (round(H * a / b), H)
+
+
+def fit(out):
+    """Uniform scale and offset that place the 1920x1080 design inside an out-sized screen."""
+    k = min(out[0] / W, out[1] / H)
+    return k, (out[0] - W * k) / 2, (out[1] - H * k) / 2
+
 SCHEMES = {
     # AYN Thor "Rainbow": warm alabaster shell, charcoal glass, Super Famicom-colour accents
     "rainbow": dict(body=(226, 221, 210), body_hi=(242, 239, 232), body_lo=(204, 197, 184), line=(150, 143, 130),
@@ -97,17 +117,22 @@ def leds(d, x, y, r=15, gap=46):
 SFC = [(216, 52, 58), (242, 194, 48), (63, 163, 77), (46, 93, 180)]
 
 
-def lid_line(d, c, y_left, x_break, y_right):
-    """The Dex lid contour: flat, a diagonal step, then flat to the right edge.
+def lid_line(d, c, y_left, x_break, y_right, out=(W, H)):
+    """The Dex lid contour: flat, a diagonal step, then flat to the screen edges.
     Schemes with a stripe get four parallel lines in the Super Famicom button colours."""
+    k, ox, oy = fit(out)
+
+    def line(o, col):
+        pts = [(0, y_left + o), (x_break + o * 0.4, y_left + o), (x_break + 140 + o * 0.4, y_right + o), (W, y_right + o)]
+        pts = [(ox + x * k, oy + y * k) for x, y in pts]
+        pts[0], pts[-1] = (0, pts[0][1]), (out[0], pts[-1][1])
+        d.line(s(sum(pts, ())), fill=col, width=s(7 * k), joint="curve")
+
     if c.get("stripe"):
         for i, col in enumerate(SFC):
-            o = (i - 3) * 9
-            pts = [(0, y_left + o), (x_break + o * 0.4, y_left + o), (x_break + 140 + o * 0.4, y_right + o), (W, y_right + o)]
-            d.line(s(sum(pts, ())), fill=col, width=s(7), joint="curve")
-        return
-    pts = [(0, y_left), (x_break, y_left), (x_break + 140, y_right), (W, y_right)]
-    d.line(s(sum(pts, ())), fill=c["line"], width=s(7), joint="curve")
+            line((i - 3) * 9, col)
+    else:
+        line(0, c["line"])
 
 
 def translucent(base, fn):
@@ -117,12 +142,18 @@ def translucent(base, fn):
     base.alpha_composite(layer)
 
 
-def shell(c, core, kind):
-    base = vgrad(W, H, c["body_hi"], c["body_lo"]).resize((W * SS, H * SS))
-    translucent(base, lambda t: t.polygon(s([(0, 0), (W * 0.55, 0), (W * 0.25, H), (0, H)]), fill=(255, 255, 255, 14)))
+def shell(c, core, kind, out=(W, H)):
+    """Device shell for one view, drawn at design size and scaled uniformly into an out-sized screen."""
+    canvas = vgrad(out[0], out[1], c["body_hi"], c["body_lo"]).resize((out[0] * SS, out[1] * SS))
+    translucent(canvas, lambda t: t.polygon(s([(0, 0), (out[0] * 0.55, 0), (out[0] * 0.25, out[1]), (0, out[1])]),
+                                            fill=(255, 255, 255, 14)))
+    if kind == "system":
+        lid_line(ImageDraw.Draw(canvas, "RGBA"), c, 188, 760, 120, out)
+    else:
+        lid_line(ImageDraw.Draw(canvas, "RGBA"), c, 150, 860, 96, out)
+    base = big(W, H)
     d = ImageDraw.Draw(base, "RGBA")
     if kind == "system":
-        lid_line(d, c, 188, 760, 120)
         lens(d, 140, 92, 62)
         leds(d, 262, 58)
         # main screen bezel with the classic cut corner (bottom-left); sized to give the window centre stage
@@ -135,7 +166,6 @@ def shell(c, core, kind):
         d.rounded_rectangle(s((128, 245, 1792, 962)), radius=s(16), fill=c["screen"])
         d.ellipse(s((166, 970, 190, 994)), fill=(220, 40, 40), outline=(90, 10, 14), width=s(2))
     else:
-        lid_line(d, c, 150, 860, 96)
         lens(d, 110, 75, 46)
         leds(d, 200, 48, r=12, gap=38)
         # left screen
@@ -156,7 +186,9 @@ def shell(c, core, kind):
         # small lights on the right half
         for i, col in enumerate([(70, 200, 90), (250, 205, 40)]):
             d.ellipse(s((1790 + i * 40, 140, 1814 + i * 40, 164)), fill=col)
-    return down(base).convert("RGB")
+    k, ox, oy = fit(out)
+    canvas.alpha_composite(base.resize((round(W * k * SS), round(H * k * SS)), Image.LANCZOS), (round(ox * SS), round(oy * SS)))
+    return down(canvas).convert("RGB")
 
 
 def scanlines():
@@ -283,8 +315,8 @@ def card(core, sysdef):
     small = down(im)
     d2 = ImageDraw.Draw(small, "RGBA")
     entry = "No.???" if num is None else ("DEX" if num == 0 else f"No.{num:03d}")
-    d2.text((34, 30), entry, font=font(core, "PressStart2P-Regular.ttf", 30), fill=(255, 220, 90))
-    bf = font(core, "PressStart2P-Regular.ttf", 20)
+    d2.text((34, 30), entry, font=font(core, "pressstart2p-regular.ttf", 30), fill=(255, 220, 90))
+    bf = font(core, "pressstart2p-regular.ttf", 20)
     bw = d2.textlength(typ, font=bf)
     d2.rounded_rectangle((w - 50 - bw - 36, 24, w - 50, 70), radius=22, fill=tc)
     d2.text((w - 50 - bw - 18, 36), typ, font=bf, fill=(255, 255, 255) if typ not in ("HANDHELD",) else (40, 30, 0))
@@ -293,13 +325,13 @@ def card(core, sysdef):
     small.alpha_composite(art, ((w - 10 - 520) // 2, 96))
     if title:
         size = 40
-        while size > 18 and d2.textlength(title, font=font(core, "PressStart2P-Regular.ttf", size)) > w - 90:
+        while size > 18 and d2.textlength(title, font=font(core, "pressstart2p-regular.ttf", size)) > w - 90:
             size -= 2
-        tf = font(core, "PressStart2P-Regular.ttf", size)
+        tf = font(core, "pressstart2p-regular.ttf", size)
         d2.text(((w - 10 - d2.textlength(title, font=tf)) / 2, 484), title, font=tf, fill=(30, 30, 36))
     sub = " · ".join(x for x in (year, maker) if x)
     if sub:
-        sf = font(core, "VT323-Regular.ttf", 38)
+        sf = font(core, "vt323-regular.ttf", 38)
         d2.text(((w - 10 - d2.textlength(sub, font=sf)) / 2, 534), sub, font=sf, fill=(110, 110, 120))
     return small
 
@@ -309,13 +341,16 @@ def main(theme):
     core = theme / "core"
     (core / "images").mkdir(parents=True, exist_ok=True)
     (theme / "systems").mkdir(exist_ok=True)
-    for scheme, c in SCHEMES.items():
-        shell(c, core, "system").save(core / "images" / f"system-{scheme}.jpg", quality=92)
-        shell(c, core, "gamelist").save(core / "images" / f"gamelist-{scheme}.jpg", quality=92)
+    for ratio in RATIOS:
+        folder = core / "images" / ("" if ratio == "16:9" else ratio_dir(ratio))
+        folder.mkdir(exist_ok=True)
+        for scheme, c in SCHEMES.items():
+            for kind in ("system", "gamelist"):
+                shell(c, core, kind, ratio_size(ratio)).save(folder / f"{kind}-{scheme}.jpg", quality=90)
     scanlines().save(core / "images" / "scanlines.png")
     for sd in SYSTEMS:
         card(core, sd).save(theme / "systems" / f"{sd[0]}.png")
-    print(f"built {len(SCHEMES) * 2} shells, {len(SYSTEMS)} cards")
+    print(f"built {len(RATIOS) * len(SCHEMES) * 2} shells, {len(SYSTEMS)} cards")
 
 
 if __name__ == "__main__":
