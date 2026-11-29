@@ -1,0 +1,336 @@
+<!--
+    Pokedex theme for ES-DE: an original Pokedex-style device built for the AYN Thor's top screen.
+    All art is original (see build_assets.py); fonts are SIL OFL licensed.
+-->
+<theme>
+    <colorScheme name="rainbow">
+        <variables>
+            <systemBackground>./core/images/system-rainbow.jpg</systemBackground>
+            <gamelistBackground>./core/images/gamelist-rainbow.jpg</gamelistBackground>
+            <lcdColor>23262E</lcdColor>
+            <lcdText>EDE8DC</lcdText>
+            <lcdLabel>A8A296</lcdLabel>
+            <screenText>EDE8DC</screenText>
+            <headerText>2B2B30</headerText>
+            <accent>F2C230</accent>
+        </variables>
+    </colorScheme>
+    <colorScheme name="kanto">
+        <variables>
+            <systemBackground>./core/images/system-kanto.jpg</systemBackground>
+            <gamelistBackground>./core/images/gamelist-kanto.jpg</gamelistBackground>
+            <lcdColor>A9C46C</lcdColor>
+            <lcdText>1D3518</lcdText>
+            <lcdLabel>45652F</lcdLabel>
+            <screenText>7FE3FF</screenText>
+            <headerText>FFFFFF</headerText>
+            <accent>FFCC00</accent>
+        </variables>
+    </colorScheme>
+    <colorScheme name="midnight">
+        <variables>
+            <systemBackground>./core/images/system-midnight.jpg</systemBackground>
+            <gamelistBackground>./core/images/gamelist-midnight.jpg</gamelistBackground>
+            <lcdColor>0F1E2C</lcdColor>
+            <lcdText>A8ECFF</lcdText>
+            <lcdLabel>5C9CBC</lcdLabel>
+            <screenText>7FE3FF</screenText>
+            <headerText>E6E8F0</headerText>
+            <accent>4FD1FF</accent>
+        </variables>
+    </colorScheme>
+
+    <variables>
+        <fontHeader>./core/fonts/PressStart2P-Regular.ttf</fontHeader>
+        <fontLcd>./core/fonts/VT323-Regular.ttf</fontLcd>
+        <fontBody>./core/fonts/AtkinsonHyperlegible-Regular.ttf</fontBody>
+        <fontBodyBold>./core/fonts/AtkinsonHyperlegible-Bold.ttf</fontBodyBold>
+    </variables>
+
+    <!-- ===================================================== shared chrome -->
+    <view name="system, gamelist">
+        <helpsystem name="help">
+            <pos>0.025 0.968</pos>
+            <origin>0 0.5</origin>
+            <fontPath>${fontLcd}</fontPath>
+            <fontSize>0.036</fontSize>
+            <textColor>${headerText}</textColor>
+            <iconColor>${headerText}</iconColor>
+            <textColorDimmed>${headerText}</textColorDimmed>
+            <iconColorDimmed>${headerText}</iconColorDimmed>
+            <letterCase>uppercase</letterCase>
+        </helpsystem>
+        <systemstatus name="status">
+            <pos>0.985 0.028</pos>
+            <origin>1 0</origin>
+            <height>0.034</height>
+            <fontPath>${fontLcd}</fontPath>
+            <color>${headerText}</color>
+        </systemstatus>
+        <clock name="clock">
+            <pos>0.835 0.024</pos>
+            <origin>1 0</origin>
+            <size>0.2 0.04</size>
+            <fontPath>${fontLcd}</fontPath>
+            <fontSize>0.04</fontSize>
+            <horizontalAlignment>right</horizontalAlignment>
+            <color>${headerText}</color>
+            <format>%H:%M</format>
+        </clock>
+    </view>
+
+    <!-- ===================================================== system view -->
+    <view name="system">
+        <image name="background">
+            <stationary>always</stationary>
+            <pos>0 0</pos>
+            <size>1 1</size>
+            <path>${systemBackground}</path>
+            <zIndex>0</zIndex>
+        </image>
+        <text name="brand">
+            <stationary>always</stationary>
+            <pos>0.25 0.062</pos>
+            <origin>0 0.5</origin>
+            <size>0.4 0.06</size>
+            <text>THOR-DEX</text>
+            <fontPath>${fontHeader}</fontPath>
+            <fontSize>0.04</fontSize>
+            <color>${headerText}</color>
+            <zIndex>20</zIndex>
+        </text>
+        <text name="brandSub">
+            <stationary>always</stationary>
+            <pos>0.25 0.118</pos>
+            <origin>0 0.5</origin>
+            <size>0.4 0.04</size>
+            <text>SELECT A REGION</text>
+            <fontPath>${fontLcd}</fontPath>
+            <fontSize>0.038</fontSize>
+            <color>${headerText}</color>
+            <opacity>0.8</opacity>
+            <zIndex>20</zIndex>
+        </text>
+        <carousel name="systemcarousel">
+            <type>horizontal</type>
+            <pos>0.5 0.552</pos>
+            <origin>0.5 0.5</origin>
+            <size>0.84 0.56</size>
+            <staticImage>./systems/${system.theme}.png</staticImage>
+            <defaultImage>./systems/_default.png</defaultImage>
+            <maxItemCount>3</maxItemCount>
+            <itemSize>0.3 0.41</itemSize>
+            <itemScale>1.18</itemScale>
+            <imageFit>contain</imageFit>
+            <unfocusedItemOpacity>0.45</unfocusedItemOpacity>
+            <unfocusedItemSaturation>0.6</unfocusedItemSaturation>
+            <color>00000000</color>
+            <text>${system.fullName}</text>
+            <fontPath>${fontHeader}</fontPath>
+            <textColor>${screenText}</textColor>
+            <zIndex>30</zIndex>
+        </carousel>
+        <text name="gameCount">
+            <stationary>always</stationary>
+            <pos>0.5 0.858</pos>
+            <origin>0.5 0.5</origin>
+            <size>0.7 0.05</size>
+            <systemdata>gamecount</systemdata>
+            <fontPath>${fontLcd}</fontPath>
+            <fontSize>0.05</fontSize>
+            <horizontalAlignment>center</horizontalAlignment>
+            <color>${screenText}</color>
+            <letterCase>uppercase</letterCase>
+            <zIndex>40</zIndex>
+        </text>
+        <image name="screenScanlines">
+            <stationary>always</stationary>
+            <pos>0.0667 0.2269</pos>
+            <size>0.8667 0.6639</size>
+            <path>./core/images/scanlines.png</path>
+            <tile>true</tile>
+            <tileSize>0.0021 0.0037</tileSize>
+            <opacity>0.45</opacity>
+            <zIndex>45</zIndex>
+        </image>
+    </view>
+
+    <!-- ===================================================== gamelist view -->
+    <view name="gamelist">
+        <image name="background">
+            <stationary>always</stationary>
+            <pos>0 0</pos>
+            <size>1 1</size>
+            <path>${gamelistBackground}</path>
+            <zIndex>0</zIndex>
+        </image>
+        <text name="systemTitle">
+            <pos>0.168 0.056</pos>
+            <origin>0 0.5</origin>
+            <size>0.5 0.06</size>
+            <text>${system.fullName}</text>
+            <fontPath>${fontHeader}</fontPath>
+            <fontSize>0.03</fontSize>
+            <color>${headerText}</color>
+            <zIndex>20</zIndex>
+        </text>
+        <gamelistinfo name="gamelistInfo">
+            <pos>0.598 0.152</pos>
+            <origin>1 0.5</origin>
+            <size>0.3 0.04</size>
+            <fontPath>${fontLcd}</fontPath>
+            <fontSize>0.04</fontSize>
+            <horizontalAlignment>right</horizontalAlignment>
+            <color>${headerText}</color>
+            <zIndex>20</zIndex>
+        </gamelistinfo>
+
+        <!-- covers on the main screen -->
+        <grid name="gamelistgrid">
+            <pos>0.05 0.222</pos>
+            <size>0.545 0.63</size>
+            <imageType>cover</imageType>
+            <defaultImage>./core/images/nocover.png</defaultImage>
+            <defaultFolderImage>./core/images/folder.png</defaultFolderImage>
+            <itemSize>0.112 0.272</itemSize>
+            <itemScale>1.08</itemScale>
+            <itemSpacing>0.014 0.03</itemSpacing>
+            <fractionalRows>true</fractionalRows>
+            <imageFit>contain</imageFit>
+            <imageCornerRadius>0.006</imageCornerRadius>
+            <unfocusedItemOpacity>0.7</unfocusedItemOpacity>
+            <backgroundColor>00000000</backgroundColor>
+            <selectorColor>${accent}</selectorColor>
+            <selectorRelativeScale>1.06</selectorRelativeScale>
+            <selectorCornerRadius>0.01</selectorCornerRadius>
+            <selectorLayer>bottom</selectorLayer>
+            <textColor>${screenText}</textColor>
+            <textBackgroundColor>00000000</textBackgroundColor>
+            <textSelectedColor>FFFFFF</textSelectedColor>
+            <fontPath>${fontLcd}</fontPath>
+            <fontSize>0.03</fontSize>
+            <zIndex>30</zIndex>
+        </grid>
+        <image name="screenScanlines">
+            <stationary>always</stationary>
+            <pos>0.0427 0.2093</pos>
+            <size>0.5552 0.6463</size>
+            <path>./core/images/scanlines.png</path>
+            <tile>true</tile>
+            <tileSize>0.0021 0.0037</tileSize>
+            <opacity>0.25</opacity>
+            <zIndex>35</zIndex>
+        </image>
+
+        <!-- right-hand LCD -->
+        <image name="lcd">
+            <stationary>always</stationary>
+            <pos>0.6646 0.1907</pos>
+            <size>0.3042 0.6833</size>
+            <path>./core/images/white.png</path>
+            <color>${lcdColor}</color>
+            <cornerRadius>0.008</cornerRadius>
+            <zIndex>10</zIndex>
+        </image>
+        <image name="lcdScanlines">
+            <stationary>always</stationary>
+            <pos>0.6646 0.1907</pos>
+            <size>0.3042 0.6833</size>
+            <path>./core/images/scanlines.png</path>
+            <tile>true</tile>
+            <tileSize>0.0021 0.0037</tileSize>
+            <opacity>0.18</opacity>
+            <zIndex>60</zIndex>
+        </image>
+        <text name="gameName">
+            <pos>0.677 0.205</pos>
+            <size>0.28 0.09</size>
+            <metadata>name</metadata>
+            <fontPath>${fontHeader}</fontPath>
+            <fontSize>0.022</fontSize>
+            <lineSpacing>1.5</lineSpacing>
+            <verticalAlignment>top</verticalAlignment>
+            <color>${lcdText}</color>
+            <zIndex>50</zIndex>
+        </text>
+        <image name="lcdDivider">
+            <stationary>always</stationary>
+            <pos>0.677 0.302</pos>
+            <size>0.28 0.003</size>
+            <path>./core/images/white.png</path>
+            <color>${lcdLabel}</color>
+            <zIndex>50</zIndex>
+        </image>
+        <badges name="badges">
+            <pos>0.957 0.31</pos>
+            <origin>1 0</origin>
+            <size>0.08 0.032</size>
+            <horizontalAlignment>right</horizontalAlignment>
+            <direction>row</direction>
+            <lines>1</lines>
+            <itemsPerLine>4</itemsPerLine>
+            <slots>favorite completed broken</slots>
+            <badgeIconColor>${lcdText}</badgeIconColor>
+            <zIndex>50</zIndex>
+        </badges>
+
+        <!-- metadata labels (left column) -->
+        <text name="labelSystem, labelRelease, labelDev, labelGenre, labelPlayers, labelPlays, labelTime, labelLast">
+            <stationary>always</stationary>
+            <size>0.085 0.04</size>
+            <fontPath>${fontLcd}</fontPath>
+            <fontSize>0.036</fontSize>
+            <color>${lcdLabel}</color>
+            <zIndex>50</zIndex>
+        </text>
+        <text name="labelSystem"><pos>0.677 0.318</pos><text>SYSTEM</text></text>
+        <text name="labelRelease"><pos>0.677 0.358</pos><text>RELEASED</text></text>
+        <text name="labelDev"><pos>0.677 0.398</pos><text>DEVELOPER</text></text>
+        <text name="labelGenre"><pos>0.677 0.438</pos><text>GENRE</text></text>
+        <text name="labelPlayers"><pos>0.677 0.478</pos><text>PLAYERS</text></text>
+        <text name="labelPlays"><pos>0.677 0.518</pos><text>PLAYS</text></text>
+        <text name="labelTime"><pos>0.677 0.558</pos><text>TIME</text></text>
+        <text name="labelLast"><pos>0.677 0.598</pos><text>LAST</text></text>
+
+        <!-- metadata values (right column) -->
+        <text name="valSystem, valDev, valGenre, valPlayers, valPlays, valTime">
+            <size>0.195 0.04</size>
+            <fontPath>${fontLcd}</fontPath>
+            <fontSize>0.036</fontSize>
+            <color>${lcdText}</color>
+            <letterCase>uppercase</letterCase>
+            <metadataElement>true</metadataElement>
+            <zIndex>50</zIndex>
+        </text>
+        <text name="valSystem"><pos>0.762 0.318</pos><metadata>sourceSystemFullname</metadata></text>
+        <text name="valDev"><pos>0.762 0.398</pos><metadata>developer</metadata><defaultValue>???</defaultValue></text>
+        <text name="valGenre"><pos>0.762 0.438</pos><metadata>genre</metadata><defaultValue>???</defaultValue></text>
+        <text name="valPlayers"><pos>0.762 0.478</pos><metadata>players</metadata><defaultValue>???</defaultValue></text>
+        <text name="valPlays"><pos>0.762 0.518</pos><metadata>playcount</metadata></text>
+        <text name="valTime"><pos>0.762 0.558</pos><metadata>playtime</metadata></text>
+        <datetime name="valRelease, valLast">
+            <size>0.195 0.04</size>
+            <fontPath>${fontLcd}</fontPath>
+            <fontSize>0.036</fontSize>
+            <color>${lcdText}</color>
+            <letterCase>uppercase</letterCase>
+            <zIndex>50</zIndex>
+        </datetime>
+        <datetime name="valRelease"><pos>0.762 0.358</pos><metadata>releasedate</metadata><format>%Y</format><defaultValue>???</defaultValue></datetime>
+        <datetime name="valLast"><pos>0.762 0.598</pos><metadata>lastplayed</metadata><defaultValue>NEVER</defaultValue></datetime>
+
+        <text name="description">
+            <pos>0.677 0.648</pos>
+            <size>0.28 0.215</size>
+            <metadata>description</metadata>
+            <container>true</container>
+            <containerScrollSpeed>1</containerScrollSpeed>
+            <containerStartDelay>4</containerStartDelay>
+            <fontPath>${fontBody}</fontPath>
+            <fontSize>0.023</fontSize>
+            <lineSpacing>1.3</lineSpacing>
+            <color>${lcdText}</color>
+            <zIndex>50</zIndex>
+        </text>
+    </view>
+</theme>

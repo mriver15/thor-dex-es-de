@@ -1,0 +1,24 @@
+<!-- Theme capabilities for pokedex-es-de -->
+<themeCapabilities>
+    <themeName>Pokedex</themeName>
+
+    <aspectRatio>16:9</aspectRatio>
+
+    <colorScheme name="rainbow">
+        <label>Thor Rainbow</label>
+    </colorScheme>
+    <colorScheme name="kanto">
+        <label>Kanto Red</label>
+    </colorScheme>
+    <colorScheme name="midnight">
+        <label>Midnight Dex</label>
+    </colorScheme>
+
+    <transitions name="dexSlide">
+        <label>Dex slide</label>
+        <systemToSystem>slide</systemToSystem>
+        <systemToGamelist>fade</systemToGamelist>
+        <gamelistToGamelist>instant</gamelistToGamelist>
+        <gamelistToSystem>fade</gamelistToSystem>
+    </transitions>
+</themeCapabilities>
