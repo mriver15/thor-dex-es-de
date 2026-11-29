@@ -1,14 +1,14 @@
-<!-- Theme capabilities for pokedex-es-de -->
+<!-- Theme capabilities for thor-dex-es-de -->
 <themeCapabilities>
-    <themeName>Pokedex</themeName>
+    <themeName>Thor-Dex</themeName>
 
     <aspectRatio>16:9</aspectRatio>
 
     <colorScheme name="rainbow">
         <label>Thor Rainbow</label>
     </colorScheme>
-    <colorScheme name="kanto">
-        <label>Kanto Red</label>
+    <colorScheme name="classic">
+        <label>Classic Red</label>
     </colorScheme>
     <colorScheme name="midnight">
         <label>Midnight Dex</label>

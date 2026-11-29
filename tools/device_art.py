@@ -1,4 +1,4 @@
-"""Detailed, original device illustrations for the Pokédex theme's Dex-entry cards.
+"""Detailed, original device illustrations for Thor-Dex's Dex-entry cards.
 
 Every drawing is built from shaded primitives at 3x resolution and downsampled:
 gradient bodies, rim highlights, soft drop shadows, screen glare, and a small
@@ -322,6 +322,61 @@ def device(kind, size, accent):
         c.body((cx - 110, cy + 136, cx + 110, cy + 150), 6, (70, 72, 80))
         c.body((cx - 200, cy - 136, cx + 200, cy + 96), 12, (44, 46, 56))
         c.screen((cx - 184, cy - 120, cx + 184, cy + 80), "night")
+    elif kind == "handheld_v":  # generic portrait handheld
+        c.shadow((cx - 96, cy - 156, cx + 96, cy + 156))
+        c.body((cx - 96, cy - 156, cx + 96, cy + 156), 22, shade(accent, 0.9))
+        c.body((cx - 76, cy - 134, cx + 76, cy - 18), 10, (60, 62, 76), sheen=False)
+        c.screen((cx - 62, cy - 122, cx + 62, cy - 30), "gb")
+        c.dpad(cx - 44, cy + 50, 24)
+        c.ab(cx + 48, cy + 36, 13)
+        c.pills(cx - 4, cy + 112)
+    elif kind == "handheld_h":  # generic landscape handheld
+        c.shadow((cx - 205, cy - 90, cx + 205, cy + 90))
+        c.body((cx - 205, cy - 88, cx + 205, cy + 88), 40, shade(accent, 0.9))
+        c.body((cx - 100, cy - 70, cx + 100, cy + 70), 8, (50, 52, 66), sheen=False)
+        c.screen((cx - 86, cy - 58, cx + 86, cy + 58), "color")
+        c.dpad(cx - 152, cy, 26)
+        c.ab(cx + 156, cy - 8, 13)
+        c.grille(cx + 128, cy + 40, n=3, length=20, gap=8)
+    elif kind == "console":  # generic cartridge console with a pad
+        c.shadow((cx - 195, cy - 70, cx + 195, cy + 120))
+        c.body((cx - 195, cy - 40, cx + 195, cy + 86), 18, shade(accent, 0.85))
+        c.body((cx - 110, cy - 92, cx + 110, cy - 30), 6, (70, 72, 82))
+        c.rrect((cx - 90, cy - 86, cx + 90, cy - 74), 3, (30, 30, 36))
+        c.rrect((cx - 170, cy + 20, cx - 110, cy + 34), 5, (40, 40, 46))
+        c.led(cx + 160, cy + 26, (240, 60, 60))
+        c.body((cx - 120, cy + 104, cx + 120, cy + 168), 30, (226, 226, 230))
+        c.dpad(cx - 70, cy + 136, 18)
+        c.ab(cx + 74, cy + 128, 9)
+    elif kind == "computer":  # monitor on a keyboard base
+        c.shadow((cx - 200, cy - 150, cx + 200, cy + 168))
+        c.body((cx - 160, cy - 150, cx + 160, cy + 60), 14, (226, 222, 210))
+        c.body((cx - 138, cy - 130, cx + 138, cy + 36), 8, (40, 42, 50), sheen=False)
+        c.screen((cx - 126, cy - 120, cx + 126, cy + 26), "menu")
+        c.body((cx - 200, cy + 92, cx + 200, cy + 166), 12, (214, 208, 194))
+        for row in range(3):
+            for k in range(12):
+                x = cx - 176 + k * 30 + (row % 2) * 10
+                c.rrect((x, cy + 104 + row * 20, x + 24, cy + 118 + row * 20), 3, (120, 116, 106))
+    elif kind == "arcade":  # cabinet with marquee, screen and controls
+        c.shadow((cx - 110, cy - 172, cx + 110, cy + 172))
+        c.body((cx - 104, cy - 172, cx + 104, cy + 172), 10, shade(accent, 0.8))
+        c.body((cx - 88, cy - 160, cx + 88, cy - 120), 6, (250, 214, 80))
+        c.body((cx - 84, cy - 108, cx + 84, cy + 30), 6, (30, 30, 38), sheen=False)
+        c.screen((cx - 74, cy - 98, cx + 74, cy + 20), "night")
+        c.body((cx - 98, cy + 44, cx + 98, cy + 96), 6, (60, 60, 70))
+        c.rrect((cx - 66, cy + 54, cx - 58, cy + 78), 3, (30, 30, 36))
+        c.ellipse((cx - 74, cy + 44, cx - 50, cy + 66), (230, 50, 50))
+        for i, col in enumerate([(70, 140, 230), (250, 200, 40), (70, 190, 110)]):
+            c.ellipse((cx + 4 + i * 28, cy + 62, cx + 24 + i * 28, cy + 82), col)
+    elif kind == "lcd":  # Game & Watch style clamshell LCD game
+        c.shadow((cx - 190, cy - 110, cx + 190, cy + 110))
+        c.body((cx - 190, cy - 108, cx + 190, cy + 108), 16, (196, 160, 70))
+        c.body((cx - 112, cy - 84, cx + 112, cy + 70), 8, (60, 60, 66), sheen=False)
+        c.screen((cx - 100, cy - 74, cx + 100, cy + 60), "gb")
+        c.dpad(cx - 150, cy + 10, 22)
+        c.ellipse((cx + 132, cy - 10, cx + 166, cy + 24), (220, 60, 60))
+        c.rrect((cx - 60, cy + 82, cx + 60, cy + 96), 6, (120, 96, 40))
     elif kind == "dex":
         red = (206, 32, 41)
         c.shadow((cx - 140, cy - 172, cx + 140, cy + 172))

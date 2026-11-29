@@ -1,5 +1,5 @@
 <!--
-    Pokedex theme for ES-DE: an original Pokedex-style device built for the AYN Thor's top screen.
+    Thor-Dex theme for ES-DE: an original handheld-scanner device built for the AYN Thor's top screen.
     All art is original (see build_assets.py); fonts are SIL OFL licensed.
 -->
 <theme>
@@ -15,10 +15,10 @@
             <accent>F2C230</accent>
         </variables>
     </colorScheme>
-    <colorScheme name="kanto">
+    <colorScheme name="classic">
         <variables>
-            <systemBackground>./core/images/system-kanto.jpg</systemBackground>
-            <gamelistBackground>./core/images/gamelist-kanto.jpg</gamelistBackground>
+            <systemBackground>./core/images/system-classic.jpg</systemBackground>
+            <gamelistBackground>./core/images/gamelist-classic.jpg</gamelistBackground>
             <lcdColor>A9C46C</lcdColor>
             <lcdText>1D3518</lcdText>
             <lcdLabel>45652F</lcdLabel>

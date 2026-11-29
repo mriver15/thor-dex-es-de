@@ -1,4 +1,4 @@
-"""Draw the image assets for the Pokédex ES-DE theme.
+"""Draw the image assets for the Thor-Dex ES-DE theme.
 
 All art is original and drawn procedurally with Pillow: device shells for the
 system and gamelist views (per colour scheme), a scanline overlay, and a
@@ -8,6 +8,7 @@ Usage: python build_assets.py <theme dir>
 import math
 
 import device_art
+import systems_data
 import pathlib
 import sys
 
@@ -20,7 +21,7 @@ SCHEMES = {
     # AYN Thor "Rainbow": warm alabaster shell, charcoal glass, Super Famicom-colour accents
     "rainbow": dict(body=(226, 221, 210), body_hi=(242, 239, 232), body_lo=(204, 197, 184), line=(150, 143, 130),
                     bezel=(52, 54, 62), bezel_edge=(30, 31, 37), screen=(16, 18, 24), hinge=(186, 179, 166), stripe=True),
-    "kanto": dict(body=(206, 32, 41), body_hi=(232, 62, 64), body_lo=(150, 18, 28), line=(92, 10, 16),
+    "classic": dict(body=(206, 32, 41), body_hi=(232, 62, 64), body_lo=(150, 18, 28), line=(92, 10, 16),
                   bezel=(236, 233, 228), bezel_edge=(170, 166, 160), screen=(14, 26, 44), hinge=(120, 14, 22)),
     "midnight": dict(body=(34, 38, 52), body_hi=(56, 62, 82), body_lo=(18, 20, 30), line=(8, 9, 14),
                      bezel=(58, 64, 82), bezel_edge=(28, 31, 42), screen=(8, 14, 24), hinge=(22, 24, 34)),
@@ -29,31 +30,23 @@ SCHEMES = {
 TYPE_COLORS = {
     "HANDHELD": (247, 196, 46), "DUAL SCREEN": (99, 144, 240), "CONSOLE": (163, 62, 161),
     "HYBRID": (238, 129, 48), "APPS": (122, 199, 76), "PC": (110, 120, 140), "COLLECTION": (226, 52, 52),
+    "COMPUTER": (86, 110, 160), "ARCADE": (214, 72, 52), "ENGINE": (60, 160, 150),
 }
 
-SYSTEMS = [
-    # theme name, entry, display name, type, year, maker, drawing
-    ("gb", 1, "Game Boy", "HANDHELD", "1989", "Nintendo", "gb"),
-    ("gbc", 2, "Game Boy Color", "HANDHELD", "1998", "Nintendo", "gbc"),
-    ("gba", 3, "Game Boy Advance", "HANDHELD", "2001", "Nintendo", "gba"),
-    ("nds", 4, "Nintendo DS", "DUAL SCREEN", "2004", "Nintendo", "nds"),
-    ("n3ds", 5, "Nintendo 3DS", "DUAL SCREEN", "2011", "Nintendo", "n3ds"),
-    ("n64", 6, "Nintendo 64", "CONSOLE", "1996", "Nintendo", "n64"),
-    ("gc", 7, "GameCube", "CONSOLE", "2001", "Nintendo", "gc"),
-    ("wii", 8, "Wii", "CONSOLE", "2006", "Nintendo", "wii"),
-    ("wiiu", 9, "Wii U", "DUAL SCREEN", "2012", "Nintendo", "wiiu"),
-    ("switch", 10, "Nintendo Switch", "HYBRID", "2017", "Nintendo", "switch"),
-    ("peanutsnative", 17, "Switch Native", "HYBRID", "Native", "Peanuts", "switch"),
-    ("psx", 11, "PlayStation", "CONSOLE", "1994", "Sony", "disc"),
-    ("ps2", 12, "PlayStation 2", "CONSOLE", "2000", "Sony", "disc"),
-    ("psp", 13, "PSP", "HANDHELD", "2004", "Sony", "psp"),
-    ("emulators", 14, "Emulators", "APPS", "", "Android", "chip"),
-    ("androidapps", 15, "Android Apps", "APPS", "", "Android", "phone"),
-    ("ports", 16, "PC Ports", "PC", "", "Steam", "monitor"),
-    ("pokemon", 0, "Pokémon", "COLLECTION", "", "Every generation", "dex"),
-    ("collections", 0, "Collections", "COLLECTION", "", "Custom lists", "dex"),
-    ("_default", None, "", "COLLECTION", "", "", "dex"),
-]
+# Body colours for the generic drawings, so each maker's hardware reads differently.
+MAKER_COLORS = {
+    "Nintendo": (120, 122, 136), "Sega": (52, 56, 70), "Sony": (150, 154, 166), "Atari": (122, 84, 52),
+    "Commodore": (206, 196, 170), "NEC": (226, 226, 230), "SNK": (40, 40, 44), "Microsoft": (60, 120, 60),
+    "Bandai": (240, 160, 60), "Mattel": (150, 110, 70), "Coleco": (60, 60, 66), "Magnavox": (70, 70, 74),
+    "Philips": (70, 70, 74), "Capcom": (40, 90, 170), "Panasonic": (60, 60, 66), "Amstrad": (60, 60, 66),
+    "Apple": (214, 208, 188), "Fairchild": (150, 110, 70), "VTech": (240, 200, 60), "Epoch": (200, 60, 60),
+    "Casio": (60, 60, 66), "Emerson": (90, 90, 96), "Bally": (210, 160, 80), "GCE": (40, 40, 44),
+    "Funtech": (60, 100, 180), "Hartung": (90, 140, 90), "Watara": (60, 60, 66), "Bit Corporation": (80, 80, 86),
+    "Creatronic": (230, 210, 70), "Tiger": (90, 120, 160), "Sammy": (180, 40, 40), "Taito": (40, 90, 170),
+}
+GENERIC_KINDS = {"console", "handheld_v", "handheld_h", "arcade"}
+
+SYSTEMS = systems_data.systems() + [("_default", None, "", "COLLECTION", "", "", "dex")]
 
 
 def font(core, name, size):
@@ -295,7 +288,8 @@ def card(core, sysdef):
     bw = d2.textlength(typ, font=bf)
     d2.rounded_rectangle((w - 50 - bw - 36, 24, w - 50, 70), radius=22, fill=tc)
     d2.text((w - 50 - bw - 18, 36), typ, font=bf, fill=(255, 255, 255) if typ not in ("HANDHELD",) else (40, 30, 0))
-    art = device_art.device(kind, (520, 380), tc)
+    body = MAKER_COLORS.get(maker, tc) if kind in GENERIC_KINDS else tc
+    art = device_art.device(kind, (520, 380), body)
     small.alpha_composite(art, ((w - 10 - 520) // 2, 96))
     if title:
         size = 40

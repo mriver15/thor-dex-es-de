@@ -1,4 +1,4 @@
-"""Write an ES-DE Companion backup with Pokédex widget layouts.
+"""Write an ES-DE Companion backup with Thor-Dex widget layouts.
 
 Takes an exported Companion backup, fills its "System" canvas (browsing systems) and
 "Playing" canvas (browsing/playing games), points the custom image/logo folders at the
@@ -12,8 +12,8 @@ import sys
 import uuid
 
 PKG = "com.esde.companion.data.settings.WidgetTypeDto."
-ROOT = "/storage/emulated/0/ES-DE/companion-pokedex"
-TEXT = {"rainbow": 0xFFEDE8DC, "kanto": 0xFF1D3518, "midnight": 0xFFA8ECFF}
+ROOT = "/storage/emulated/0/ES-DE/thor-dex-companion"
+TEXT = {"rainbow": 0xFFEDE8DC, "classic": 0xFF1D3518, "midnight": 0xFFA8ECFF}
 
 
 def widget(kind, col, row, cols, rows, z, **fields):

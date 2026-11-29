@@ -1,4 +1,4 @@
-"""Bottom-screen (1240x1080) art for ES-DE Companion that matches the Pokédex theme.
+"""Bottom-screen (1240x1080) art for ES-DE Companion that matches the Thor-Dex theme.
 
 Outputs, per colour scheme:
   systems/<system>.png      Custom System Images: lower Dex half with the system's Dex card in the window
@@ -73,7 +73,7 @@ def logo(core, title):
     return im
 
 
-LCD = {"rainbow": (35, 38, 46), "kanto": (169, 196, 108), "midnight": (15, 30, 44)}
+LCD = {"rainbow": (35, 38, 46), "classic": (169, 196, 108), "midnight": (15, 30, 44)}
 
 
 def main(theme, out):
